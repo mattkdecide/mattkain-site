@@ -309,6 +309,21 @@ footer { padding: 14px 24px; font-size: 11px; border-color: rgba(255,255,255,.08
 footer { font-size: 12px; }
 @media (min-width: 600px) { body { max-width: 1100px; margin: 0 auto; padding: 0 24px; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); } nav { grid-column: 1 / -1; } .nav-inner { padding: 0; } .hero { grid-column: 1; } #career { grid-column: 2; } #expertise { grid-column: 1 / -1; grid-template-columns: 190px 1fr; } footer { grid-column: 1 / -1; padding: 14px 0; } }
 @media (min-width: 600px) and (max-width: 759px) { .hero-name { font-size: 32px; } .hero-tag { font-size: 9px; letter-spacing: .06em; } .hero-bio { font-size: 14px; } #expertise { grid-template-columns: 130px 1fr; } #expertise .section-title { font-size: 18px; } }
+/* A quieter, more open career list */
+.career-grid { display: block; background: linear-gradient(115deg, rgba(255,255,255,.025), transparent 76%); }
+.career-card, .career-card:first-child { display: grid; grid-column: auto; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "co period" "role period"; gap: 0 12px; align-items: center; min-height: 0; padding: 8px 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.09); border-radius: 0; box-shadow: none; }
+.career-card:last-child { border-bottom: 0; }
+.career-card .co, .career-card:first-child .co { grid-area: co; font-size: 13px; line-height: 1.25; margin: 0 0 2px; }
+.career-card .role, .career-card:first-child .role { grid-area: role; font-size: 12px; line-height: 1.35; margin: 0; }
+.career-card .period, .career-card:first-child .period { grid-area: period; font-size: 11px; text-align: right; white-space: nowrap; }
+.career-card .geo { display: inline; background: none; border: 0; padding: 0; margin-left: 4px; font-size: 10px; }
+.hero-bio { font-size: 13.5px; }
+.hero-tag { padding: 4px 8px; font-size: 9px; }
+.btn { padding: 7px 12px; font-size: 11px; }
+.tag { padding: 4px 8px; font-size: 11px; }
+@media (max-width: 519px) { .hero-bio { font-size: 14px; } .career-card, .career-card:first-child { grid-template-columns: 1fr; grid-template-areas: "co" "role" "period"; gap: 0; padding: 9px 0; } .career-card .period, .career-card:first-child .period { margin-top: 3px; text-align: left; } }
+@media (max-width: 519px) { .career-card .co, .career-card:first-child .co { font-size: 14px; } .career-card .role, .career-card:first-child .role { font-size: 13px; } }
+@media (max-width: 360px) { .nav-inner { height: auto; min-height: 52px; padding: 10px 20px; flex-wrap: wrap; gap: 8px 16px; } }
 
   </style>
 </head>

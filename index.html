@@ -324,6 +324,14 @@ footer { font-size: 12px; }
 @media (max-width: 519px) { .hero-bio { font-size: 14px; } .career-card, .career-card:first-child { grid-template-columns: 1fr; grid-template-areas: "co" "role" "period"; gap: 0; padding: 9px 0; } .career-card .period, .career-card:first-child .period { margin-top: 3px; text-align: left; } }
 @media (max-width: 519px) { .career-card .co, .career-card:first-child .co { font-size: 14px; } .career-card .role, .career-card:first-child .role { font-size: 13px; } }
 @media (max-width: 360px) { .nav-inner { height: auto; min-height: 52px; padding: 10px 20px; flex-wrap: wrap; gap: 8px 16px; } }
+/* Subtle glass highlights with clearer edges */
+.btn-secondary, .tag { border-color: rgba(255,255,255,.20); background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.btn-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.hero-tag { border-color: rgba(232,154,118,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.career-card, .career-card:first-child { background: linear-gradient(115deg, rgba(255,255,255,.045), rgba(255,255,255,.01) 75%); border-bottom-color: rgba(255,255,255,.16); }
+.career-card:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+.career-grid { background: none; }
+.career-card, .career-card:first-child, .career-card:last-child { border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 6px 10px; margin-bottom: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
 
   </style>
 </head>

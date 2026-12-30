@@ -332,6 +332,15 @@ footer { font-size: 12px; }
 .career-card:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
 .career-grid { background: none; }
 .career-card, .career-card:first-child, .career-card:last-child { border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 6px 10px; margin-bottom: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+/* Dimensional liquid-glass surfaces */
+.career-card, .career-card:first-child, .career-card:last-child { background: radial-gradient(ellipse at 14% 0%, rgba(255,255,255,.17), transparent 55%), linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.065) 45%, rgba(255,255,255,.025) 55%, rgba(255,255,255,.055) 100%); border-color: rgba(255,255,255,.22); border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 1px rgba(0,0,0,.38), 0 4px 10px rgba(0,0,0,.28); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.btn-secondary, .tag { background: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.16), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 55%, rgba(255,255,255,.07)); border-color: rgba(255,255,255,.24); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 1px rgba(0,0,0,.32), 0 3px 8px rgba(0,0,0,.26); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+.btn-primary { background-image: linear-gradient(180deg, rgba(255,255,255,.25), transparent 48%, rgba(0,0,0,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 1px rgba(80,30,10,.24), 0 4px 10px rgba(0,0,0,.25); }
+/* Cursor-responsive glass, with a restrained static fallback */
+.career-card, .career-card:first-child, .career-card:last-child { background: radial-gradient(ellipse 500px 340px at var(--light-x, 14%) var(--light-y, 0%), rgba(255,255,255,.12), transparent 100%), linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.045) 45%, rgba(255,255,255,.02) 55%, rgba(255,255,255,.04)); }
+.btn-secondary, .tag { background: radial-gradient(ellipse 500px 340px at var(--light-x, 20%) var(--light-y, 0%), rgba(255,255,255,.14), transparent 100%), linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.035) 55%, rgba(255,255,255,.055)); }
+.hero-tag { background: radial-gradient(ellipse 500px 340px at var(--light-x, 20%) var(--light-y, 0%), rgba(255,255,255,.14), transparent 100%), linear-gradient(180deg, rgba(232,154,118,.14), rgba(232,154,118,.035) 55%, rgba(232,154,118,.07)); border-color: rgba(232,154,118,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.btn-primary { background-image: radial-gradient(ellipse 500px 340px at var(--light-x, 20%) var(--light-y, 0%), rgba(255,255,255,.18), transparent 100%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 48%, rgba(0,0,0,.08)); }
 
   </style>
 </head>
@@ -413,6 +422,9 @@ footer { font-size: 12px; }
 <footer>
   <p>Matt Kain &middot; Brisbane, Australia &middot; <a href="mailto:kain@mattkain.com">kain@mattkain.com</a> &middot; <a href="https://linkedin.com/in/mattkain">LinkedIn</a></p>
 </footer>
+<script>
+(() => { const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'); const glass = document.querySelectorAll('.career-card, .tag, .hero-tag, .btn-primary, .btn-secondary'); let x, y, queued = false; const update = () => { queued = false; if (!media.matches) { glass.forEach(el => { el.style.removeProperty('--light-x'); el.style.removeProperty('--light-y'); }); return; } if (x === undefined) return; glass.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--light-x', (x - r.left) + 'px'); el.style.setProperty('--light-y', (y - r.top) + 'px'); }); }; const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } }; window.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { x = e.clientX; y = e.clientY; schedule(); } }, { passive: true }); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule); media.addEventListener('change', schedule); })();
+</script>
 
 </body>
 </html>

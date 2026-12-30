@@ -15,7 +15,7 @@
       --border:   #222226;
       --text:     #f0f0f2;
       --muted:    #888898;
-      --faint:    #333340;
+      --faint:    #9292a1;
       --accent:   #D97757;
       --accent-lo: rgba(217,119,87,0.12);
     }
@@ -105,7 +105,7 @@
       margin-bottom: 28px;
     }
 
-    .hero-name .dim { color: var(--faint); }
+    .hero-name .dim { color: var(--faint); font-size: 0.52em; font-weight: 600; letter-spacing: -0.02em; }
 
     .hero-bio {
       font-size: 17px;
@@ -223,6 +223,16 @@
       .section { padding: 60px 20px; }
       .hero-bio { font-size: 15px; }
     }
+  .career-card .co { font-size: 16px; }
+  .career-card .role { font-size: 14px; }
+  .career-card .period { font-size: 13px; }
+  .career-card .geo { font-size: 11px; }
+  .career-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .btn-primary { color: #1b100c; }
+  .btn-secondary { color: var(--text); }
+  .section { scroll-margin-top: 56px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -239,10 +249,10 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-tag">Executive Â· Strategist Â· Builder</div>
+  <div class="hero-tag">Executive &middot; Strategist &middot; Builder</div>
   <h1 class="hero-name">
     Matt Kain<br>
-    <span class="dim">APAC Â· Digital Â· AI</span>
+    <span class="dim">APAC &middot; Digital &middot; AI</span>
   </h1>
   <p class="hero-bio">
     <strong>20+ years</strong> leading digital transformation, media, and technology across APAC, the US, and UK. Former VP at Infosys, EVP at Publicis Media. Currently focused on AI-era business strategy, executive consulting, and the next chapter.
@@ -260,27 +270,27 @@
     <div class="career-card">
       <div class="co">Infosys</div>
       <div class="role">VP, APAC Head of Digital</div>
-      <div class="period">2018 â 2024 <span class="geo">APAC</span></div>
+      <div class="period">2018 &ndash; 2024 <span class="geo">APAC</span></div>
     </div>
     <div class="career-card">
       <div class="co">Publicis Media</div>
-      <div class="role">EVP Global Client Practice Â· MD ANZ</div>
-      <div class="period">2014 â 2022 <span class="geo">Global</span></div>
+      <div class="role">EVP Global Client Practice &middot; MD ANZ</div>
+      <div class="period">2014 &ndash; 2022 <span class="geo">Global</span></div>
     </div>
     <div class="career-card">
       <div class="co">The Search Agency</div>
       <div class="role">APAC CEO &amp; Global CRO</div>
-      <div class="period">2009 â 2013 <span class="geo">AU Â· US</span></div>
+      <div class="period">2009 &ndash; 2013 <span class="geo">AU &middot; US</span></div>
     </div>
     <div class="career-card">
       <div class="co">GroupM Search</div>
       <div class="role">Managing Director, Global Search</div>
-      <div class="period">2007 â 2009 <span class="geo">New York</span></div>
+      <div class="period">2007 &ndash; 2009 <span class="geo">New York</span></div>
     </div>
     <div class="career-card">
-      <div class="co">24/7 Real Media Â· Decide Interactive</div>
+      <div class="co">24/7 Real Media &middot; Decide Interactive</div>
       <div class="role">SVP, Global Sales &amp; Operations</div>
-      <div class="period">2002 â 2007 <span class="geo">AU Â· US</span></div>
+      <div class="period">2002 &ndash; 2007 <span class="geo">AU &middot; US</span></div>
     </div>
   </div>
 </section>
@@ -296,20 +306,12 @@
     <span class="tag">MarTech &amp; AdTech</span>
     <span class="tag">P&amp;L Leadership</span>
     <span class="tag">AI in Business</span>
-    <span class="tag">M&amp;A Integration</span>
-    <span class="tag">Programmatic Trading</span>
-    <span class="tag">Principal Media</span>
-    <span class="tag">RevOps</span>
-    <span class="tag">APAC &amp; Global Markets</span>
     <span class="tag">Consulting</span>
-    <span class="tag">Agency Operations</span>
-    <span class="tag">C-Suite Advisory</span>
-    <span class="tag">Brand Strategy</span>
   </div>
 </section>
 
 <footer>
-  <p>Matt Kain Â· Brisbane, Australia Â· <a href="mailto:kain@mattkain.com">kain@mattkain.com</a> Â· <a href="https://linkedin.com/in/mattkain">LinkedIn</a></p>
+  <p>Matt Kain &middot; Brisbane, Australia &middot; <a href="mailto:kain@mattkain.com">kain@mattkain.com</a> &middot; <a href="https://linkedin.com/in/mattkain">LinkedIn</a></p>
 </footer>
 
 </body>

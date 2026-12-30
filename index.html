@@ -91,7 +91,7 @@
     }
 
     .hero-tag::before {
-      content: '';
+      content: none;
       width: 24px;
       height: 1px;
       background: var(--accent);
@@ -417,10 +417,6 @@ footer { font-size: 12px; }
     <span class="tag">Consulting</span>
   </div>
 </section>
-
-<footer>
-  <p>Matt Kain &middot; Brisbane, Australia &middot; <a href="mailto:kain@mattkain.com">kain@mattkain.com</a> &middot; <a href="https://linkedin.com/in/mattkain">LinkedIn</a></p>
-</footer>
 <script>
 (() => { const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'); const glass = document.querySelectorAll('.career-card, .tag, .hero-tag, .btn-primary, .btn-secondary'); let x, y, queued = false; const update = () => { queued = false; if (!media.matches) { glass.forEach(el => { el.style.removeProperty('--light-x'); el.style.removeProperty('--light-y'); }); return; } if (x === undefined) return; glass.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--light-x', (x - r.left) + 'px'); el.style.setProperty('--light-y', (y - r.top) + 'px'); }); }; const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } }; window.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { x = e.clientX; y = e.clientY; schedule(); } }, { passive: true }); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule); media.addEventListener('change', schedule); })();
 </script>
